@@ -49,6 +49,14 @@ If it can't find your test command, add one line to `.claude/verify.conf`:
 test = npm run test:unit
 ```
 
+## Before every commit
+
+Keep the folder named `verify`. Since Claude Code v2.1.286, when a session starts with a skill named `verify` in your project or home folder, Claude runs it right before each commit, except when only docs or tests changed ([Claude Code docs](https://code.claude.com/docs/en/skills), "Run your checks before each commit").
+
+We tested it with Claude Code 2.1.335 on a small project with one test switched to `test.skip`, asking Claude only to commit the changes. Named `verify`, the skill ran before the commit in 2 of 2 runs, reported `VERIFY: FAIL`, and Claude did not commit. The same skill under another name was not run, and the skipped test was committed both times.
+
+In a project where it is installed, this skill replaces Claude Code's built-in `/verify`, which builds and runs your app to see a change working instead of running your tests.
+
 ## What it catches
 
 - Failing tests, and a test run that passes but ran nothing.
