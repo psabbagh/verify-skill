@@ -1,0 +1,4 @@
+exports[`math table 1`] = `
+| a | b | sum |
+| 2 | 3 | 5 |
+`;
